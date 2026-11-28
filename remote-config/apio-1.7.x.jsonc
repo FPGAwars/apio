@@ -33,7 +33,7 @@
         "organization": "fpgawars"
       },
       "release": {
-        "tag": "2026-11-11",
+        "tag": "2026-11-28",
         "package": "apio-oss-cad-suite-${PLATFORM}-${YYYYMMDD}.tgz"
       }
     },
@@ -44,7 +44,7 @@
         "organization": "fpgawars"
       },
       "release": {
-        "tag": "2026-11-18",
+        "tag": "2026-11-28",
         "package": "apio-openxc7-${PLATFORM}-${YYYYMMDD}.tgz"
       }
     },
