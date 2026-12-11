@@ -14,9 +14,14 @@
 import json
 import os
 from pathlib import Path
+from types import SimpleNamespace
+
+from click.testing import CliRunner
+import pytest
 from tests.conftest import ApioRunner
 from apio.commands.apio import apio_top_cli as apio
 from apio.utils import env_options
+from apio.commands import apio_api
 
 # TODO: Add more tests
 
@@ -483,6 +488,45 @@ def test_apio_api_scan_path(apio_runner: ApioRunner):
         data = json.loads(text)
         assert data["timestamp"] == "xyz"
         assert len(data["apio-path-scan"]["path-dirs"]) > 0
+
+
+@pytest.mark.parametrize(
+    ("args", "expected_exit"),
+    [
+        ([], 0),
+        (["--fail-on-findings"], 1),
+        (["--fail-on-findings", "--allow-conflict", "tool"], 1),
+        (["--fail-on-findings", "--allow-duplicate", "copy"], 1),
+        (
+            ["--fail-on-findings", "--allow-conflict", "tool",
+             "--allow-duplicate", "copy"],
+            0,
+        ),
+        (["--fail-on-findings", "--allow-duplicate", "tool"], 1),
+    ],
+)
+def test_scan_path_findings(tmp_path, monkeypatch, args, expected_exit):
+    """Only strict scans fail, and exceptions apply only to the named group."""
+    first = tmp_path / "first"
+    second = tmp_path / "second"
+    for directory, data in ((first, b"one"), (second, b"two")):
+        directory.mkdir()
+        (directory / "tool").write_bytes(data)
+        (directory / "copy").write_bytes(b"same")
+    (first / "unique").write_bytes(b"unique")
+    mutations = SimpleNamespace(add_to_path=[str(first), str(second)])
+    monkeypatch.setattr(
+        apio_api, "ApioContext",
+        lambda **_kwargs: SimpleNamespace(
+            get_env_mutations_for_subprocess=lambda **_opts: mutations
+        ),
+    )
+    report = tmp_path / "report.json"
+    result = CliRunner().invoke(apio_api._scan_path_cli, args + ["-o", str(report)])
+    assert result.exit_code == expected_exit, result.output
+    scan = json.loads(report.read_text(encoding="utf-8"))["apio-path-scan"]
+    assert list(scan["conflicts"]) == ["tool"]
+    assert list(scan["duplicates"]) == ["copy"]
 
 
 def test_apio_api_scan_devices(apio_runner: ApioRunner):
