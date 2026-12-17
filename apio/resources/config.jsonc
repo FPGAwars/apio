@@ -120,7 +120,15 @@
         ],
         "add-env-vars": {
           "VERILATOR_ROOT": "{oss-cad-suite}\\share\\verilator",
-          "OPENFPGALOADER_SOJ_DIR": "{oss-cad-suite}\\share\\openFPGALoader"
+          "OPENFPGALOADER_SOJ_DIR": "{oss-cad-suite}\\share\\openFPGALoader",
+          // GTK settings for GTKWave, as in the oss-cad-suite's
+          // environment.bat. Without them, GTKWave doesn't find its
+          // toolbar icons. On macOS and Linux, the oss-cad-suite's
+          // wrapper scripts set these themselves.
+          "GTK_EXE_PREFIX": "{oss-cad-suite}",
+          "GTK_DATA_PREFIX": "{oss-cad-suite}",
+          "GDK_PIXBUF_MODULEDIR": "{oss-cad-suite}\\lib\\gdk-pixbuf-2.0\\2.10.0\\loaders",
+          "GDK_PIXBUF_MODULE_FILE": "{oss-cad-suite}\\lib\\gdk-pixbuf-2.0\\2.10.0\\loaders.cache"
         },
         "define-consts": {
           "TRELLIS": "{oss-cad-suite}\\share\\trellis",

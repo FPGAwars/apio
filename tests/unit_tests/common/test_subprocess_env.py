@@ -156,6 +156,41 @@ def test_path_conflicts(apio_runner: ApioRunner):
                     print(f"- {str(file)}")
 
 
+def test_env_package_paths_exist(apio_runner: ApioRunner):
+    """Test that every path into the Apio packages that the platform's env
+    config in config.jsonc uses, exists in the installed packages. This
+    catches paths that a new package release renamed or removed."""
+
+    with apio_runner.in_sandbox():
+
+        # -- Create an ApioContext with access to Apio packages.
+        apio_ctx = ApioContext(
+            project_policy=ProjectPolicy.NO_PROJECT,
+            remote_config_policy=RemoteConfigPolicy.CACHED_OK,
+            packages_policy=PackagesPolicy.ENSURE_PACKAGES,
+        )
+
+        # -- Collect the env config values, with their placeholders
+        # -- already resolved.
+        env_spec = apio_ctx.config.platform_env
+        values: list[tuple[str, str]] = []
+        values.extend(("add-to-path", v) for v in env_spec.add_to_path)
+        values.extend(env_spec.add_env_vars.items())
+        values.extend(env_spec.define_consts.items())
+
+        # -- Check the values that are paths into the packages. Other
+        # -- values, if any, are not paths and are skipped.
+        packages_dir = str(apio_ctx.apio_packages_dir)
+        checked = 0
+        for name, value in values:
+            if value.startswith(packages_dir):
+                assert Path(value).exists(), f"{name}: {value}"
+                checked += 1
+
+        # -- Make sure we didn't skip everything.
+        assert checked > 0
+
+
 def test_show_env_mutations(apio_runner: ApioRunner):
     """Tests that the env mutations are shown as valid shell commands,
     with added vars exported on non windows platforms so user can
