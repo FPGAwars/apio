@@ -67,6 +67,8 @@ GTKWAVE_IGNORE_LIST = [
     # -- The assertion message.
     r"^\(gtkwave:\d+\): Gdk-CRITICAL \*\*: .*"
     r"gdk_atom_intern: assertion 'atom_name != NULL' failed$",
+    # -- A warning from the Glycin image loading library used by GTK.
+    r"^WARNING: Glycin running without sandbox\.?$",
 ]
 
 
