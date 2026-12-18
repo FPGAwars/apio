@@ -87,6 +87,9 @@ def test_gtkwave_spam_filter(apio_runner: ApioRunner):
             scons_filter.on_stderr_line(spam, "\n")
             scons_filter.on_stderr_line("  ", "\n")
             scons_filter.on_stderr_line(spam, "\n")
+            scons_filter.on_stderr_line(
+                "WARNING: Glycin running without sandbox.", "\n"
+            )
             scons_filter.on_stderr_line("line2", "\n")
 
         assert log.out == "line1\n\ngtkwave a.vcd a.gtkw\nline2\n"
