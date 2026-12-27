@@ -385,7 +385,9 @@ def _get_project_cli(
 
     section_dict["envs"] = apio_ctx.project.env_names
 
-    synth_srcs, test_srcs = get_project_source_files()
+    synth_srcs, test_srcs = get_project_source_files(
+        apio_ctx.project.get_list_option("project-files", [])
+    )
     section_dict["synth-files"] = synth_srcs
     section_dict["test-benches"] = test_srcs
 

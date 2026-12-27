@@ -12,7 +12,8 @@ scons (child) process."""
 import os
 import sys
 import shutil
-from collections.abc import MutableMapping
+from collections.abc import MutableMapping, Sequence
+from fnmatch import fnmatchcase
 from pathlib import Path
 from glob import glob
 from typing import Any
@@ -102,7 +103,20 @@ def sort_files(files: list[str]) -> list[str]:
     return sorted(files, key=file_sort_key_func)
 
 
-def get_project_source_files() -> tuple[list[str], list[str]]:
+def project_file_included(file: str, rules: Sequence[str]) -> bool:
+    """Apply project-files rules to a project-relative path in order."""
+    path = Path(file).as_posix()
+    included = True
+    for rule in rules:
+        action, _, pattern = rule.partition(":")
+        if fnmatchcase(path, pattern.strip()):
+            included = action == "include"
+    return included
+
+
+def get_project_source_files(
+    rules: Sequence[str] = (),
+) -> tuple[list[str], list[str]]:
     """Get the list of source files in the directory tree under the current
     directory, splitted into synth and testbench lists.
     If source file has the suffix _tb it's is classified st a testbench,
@@ -125,6 +139,8 @@ def get_project_source_files() -> tuple[list[str], list[str]]:
     for file in files:
         if PROJECT_BUILD_PATH in Path(file).parents:
             # -- Ignore source files from the _build directory.
+            continue
+        if not project_file_included(file, rules):
             continue
         if has_testbench_name(file):
             # -- Handle a testbench file.

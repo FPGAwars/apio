@@ -63,7 +63,7 @@ class Environment(_message.Message):
     def __init__(self, platform_id: _Optional[str] = ..., terminal_mode: _Optional[_Union[TerminalMode, str]] = ..., theme_name: _Optional[str] = ..., yosys_path: _Optional[str] = ..., trellis_path: _Optional[str] = ..., scons_shell_id: _Optional[str] = ..., xilinx_prjxray_db_path: _Optional[str] = ..., tools_env_mutations: _Optional[_Union[_apio_common_pb2.EnvMutations, _Mapping]] = ...) -> None: ...
 
 class ApioEnvParams(_message.Message):
-    __slots__ = ("env_name", "board_id", "top_module", "defines", "yosys_extra_options", "nextpnr_extra_options", "gtkwave_extra_options", "verilator_extra_options", "constraint_file")
+    __slots__ = ("env_name", "board_id", "top_module", "defines", "yosys_extra_options", "nextpnr_extra_options", "gtkwave_extra_options", "verilator_extra_options", "constraint_file", "project_files")
     ENV_NAME_FIELD_NUMBER: _ClassVar[int]
     BOARD_ID_FIELD_NUMBER: _ClassVar[int]
     TOP_MODULE_FIELD_NUMBER: _ClassVar[int]
@@ -73,6 +73,7 @@ class ApioEnvParams(_message.Message):
     GTKWAVE_EXTRA_OPTIONS_FIELD_NUMBER: _ClassVar[int]
     VERILATOR_EXTRA_OPTIONS_FIELD_NUMBER: _ClassVar[int]
     CONSTRAINT_FILE_FIELD_NUMBER: _ClassVar[int]
+    PROJECT_FILES_FIELD_NUMBER: _ClassVar[int]
     env_name: str
     board_id: str
     top_module: str
@@ -82,7 +83,8 @@ class ApioEnvParams(_message.Message):
     gtkwave_extra_options: _containers.RepeatedScalarFieldContainer[str]
     verilator_extra_options: _containers.RepeatedScalarFieldContainer[str]
     constraint_file: str
-    def __init__(self, env_name: _Optional[str] = ..., board_id: _Optional[str] = ..., top_module: _Optional[str] = ..., defines: _Optional[_Iterable[str]] = ..., yosys_extra_options: _Optional[_Iterable[str]] = ..., nextpnr_extra_options: _Optional[_Iterable[str]] = ..., gtkwave_extra_options: _Optional[_Iterable[str]] = ..., verilator_extra_options: _Optional[_Iterable[str]] = ..., constraint_file: _Optional[str] = ...) -> None: ...
+    project_files: _containers.RepeatedScalarFieldContainer[str]
+    def __init__(self, env_name: _Optional[str] = ..., board_id: _Optional[str] = ..., top_module: _Optional[str] = ..., defines: _Optional[_Iterable[str]] = ..., yosys_extra_options: _Optional[_Iterable[str]] = ..., nextpnr_extra_options: _Optional[_Iterable[str]] = ..., gtkwave_extra_options: _Optional[_Iterable[str]] = ..., verilator_extra_options: _Optional[_Iterable[str]] = ..., constraint_file: _Optional[str] = ..., project_files: _Optional[_Iterable[str]] = ...) -> None: ...
 
 class LintParams(_message.Message):
     __slots__ = ("top_module", "nosynth", "novlt", "file_names")

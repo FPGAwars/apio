@@ -17,6 +17,7 @@ from apio.common.apio_console import cout, cstyle, fatal_error
 from apio.common.apio_styles import EMPH3, SUCCESS
 from apio.common.common_util import (
     PROJECT_BUILD_PATH,
+    project_file_included,
     sort_files,
     cmd_in_env,
 )
@@ -135,12 +136,16 @@ def cli(
     # -- If user didn't specify files to format, all all source files to
     # -- the list.
     if not _files:
+        rules = apio_ctx.project.get_list_option("project-files", [])
         for ext in _FILE_TYPES:
             _files.extend(glob("**/*" + ext, recursive=True))
 
         # -- Filter out files that are under the _build directory.
         _files = [
-            f for f in _files if PROJECT_BUILD_PATH not in Path(f).parents
+            f
+            for f in _files
+            if PROJECT_BUILD_PATH not in Path(f).parents
+            and project_file_included(f, rules)
         ]
 
         # -- Error if no file to format.

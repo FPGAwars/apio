@@ -32,6 +32,7 @@ TEST_APIO_INI_DICT = {
         "board": "alhambra-ii",
         # -- Optional.
         "top-module": "my_module",
+        "project-files": "exclude: old/*",
         "format-verible-options": "\n  --aaa bbb\n  --ccc ddd",
         "yosys-extra-options": "-dsp -xyz",
         "nextpnr-extra-options": "--freq 13",
@@ -73,6 +74,7 @@ apio_env_params {
   nextpnr_extra_options: "--freq 13"
   gtkwave_extra_options: '--rcvar=do_initial_zoom_fit 1'
   verilator_extra_options: "-Wno-fatal",
+  project_files: "exclude: old/*"
 }
 """
 
@@ -111,6 +113,7 @@ apio_env_params {
   nextpnr_extra_options: "--freq 13"
   gtkwave_extra_options: '--rcvar=do_initial_zoom_fit 1'
   verilator_extra_options: "-Wno-fatal"
+  project_files: "exclude: old/*"
 }
 target {
   lint {
