@@ -73,6 +73,11 @@ def test_get_constraint_file(apio_runner: ApioRunner):
         assert e.value.code == 1
         assert "Error: Found 2 constraint files '*.pcf'" in log.out
 
+        rules = apio_env.params.apio_env_params.project_files
+        rules.append("exclude: lib/*")
+        assert get_constraint_file(apio_env, ".pcf") == file2
+        rules.append("exclude: *.pcf")
+
         # -- If the user specified a valid file then return it, regardless
         # -- if it exists or not.
         apio_env.params.apio_env_params.constraint_file = "xyz.pcf"

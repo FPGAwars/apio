@@ -223,6 +223,7 @@ class SConsManager:
                 env_name=apio_ctx.project.env_name,
                 board_id=pr.board_id,
                 top_module=project.get_str_option("top-module"),
+                project_files=project.get_list_option("project-files", []),
                 defines=apio_ctx.project.get_list_option(
                     "defines", default=[]
                 ),

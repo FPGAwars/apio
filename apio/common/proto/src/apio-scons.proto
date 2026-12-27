@@ -83,6 +83,7 @@ message ApioEnvParams {
   repeated string verilator_extra_options = 8;
   // The optional value of the 'constraint-file' option in apio.ini.
   optional string constraint_file = 9 [default = ''];
+  repeated string project_files = 10;
 }
 
 // Lint target specific params.

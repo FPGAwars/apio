@@ -119,6 +119,28 @@ def test_has_testbench_name():
     assert not has_testbench_name("aaa.v")
 
 
+def test_project_file_rules(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    Path("lib").mkdir()
+    Path("lib/first.v").touch()
+    Path("lib/second.v").touch()
+    Path("lib/first_tb.v").touch()
+    Path("main.v").touch()
+    Path("_build").mkdir()
+    Path("_build/generated.v").touch()
+
+    rules = [
+        "exclude: lib/*",
+        "include: lib/first*",
+        "exclude: lib/first_tb.v",
+        "include: _build/*",
+    ]
+    assert get_project_source_files(rules) == (
+        ["main.v", join("lib", "first.v")],
+        [],
+    )
+
+
 def test_get_source_files(apio_runner):
     """Tests the get_source_files() method."""
 

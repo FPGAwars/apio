@@ -469,7 +469,9 @@ class SconsHandler:
 
         # -- Collect the lists of the synthesizable files (e.g. "main.v") and a
         # -- testbench files (e.g. "main_tb.v")
-        synth_srcs, test_srcs = get_project_source_files()
+        synth_srcs, test_srcs = get_project_source_files(
+            apio_env.params.apio_env_params.project_files
+        )
 
         # -- Sanity check that we don't call the scons to do cleanup. This is
         # -- handled directly by the 'apio clean' command.

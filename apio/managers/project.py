@@ -70,6 +70,10 @@ ENV_OPTIONS_SPEC = {
     "default-testbench": EnvOptionSpec(
         name="default-testbench",
     ),
+    "project-files": EnvOptionSpec(
+        name="project-files",
+        is_list=True,
+    ),
     "defines": EnvOptionSpec(
         name="defines",
         is_list=True,
@@ -360,6 +364,16 @@ class Project:
                     list_val = str_val.split("\n")
                     # -- Select the non empty items.
                     list_val = [x for x in list_val if x]
+                    if name == "project-files":
+                        for rule in list_val:
+                            action, _, pattern = rule.partition(":")
+                            if (
+                                action not in ("include", "exclude")
+                                or not pattern.strip()
+                            ):
+                                fatal_error(
+                                    f"Invalid project-files rule: {rule}"
+                                )
                     result[name] = list_val
 
         return result

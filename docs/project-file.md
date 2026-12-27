@@ -137,6 +137,28 @@ to the testbench file from the project root dir.
 default-testbench = tests/main_tb.v
 ```
 
+### project-files
+
+Use `project-files` to select source files, testbenches and automatically
+discovered constraint files for each environment. Paths start at the project
+root. Use forward slashes and case-sensitive patterns. A `*` also matches
+directory separators.
+
+Files start included. Apio applies rules in order, so the last match wins.
+For example, to build only one board implementation alongside shared sources:
+
+```
+[env:board1]
+board = alhambra-ii
+project-files =
+    exclude: lib/boards/*
+    include: lib/boards/board1/*
+```
+
+Rules also apply when formatting all sources. Explicit file arguments and
+`constraint-file` take precedence. The build directory stays excluded and
+Apio always reads the project's `apio.ini`.
+
 ### defines
 
 The optional `defines` string list option allows to specify Verilog macros that are passed

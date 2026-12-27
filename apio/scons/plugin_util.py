@@ -27,6 +27,7 @@ from apio.scons.apio_env import ApioEnv
 from apio.common.proto.stubs.apio_scons_pb2 import SimParams, ApioTestParams
 from apio.common.common_util import (
     PROJECT_BUILD_PATH,
+    project_file_included,
     has_testbench_name,
     is_source_file,
     cmd_in_env,
@@ -133,7 +134,12 @@ def get_constraint_file(apio_env: ApioEnv, file_ext: str) -> str:
 
     # -- Exclude files that are under _build
     filtered_files: list[str] = [
-        f for f in glob_files if PROJECT_BUILD_PATH not in Path(f).parents
+        f
+        for f in glob_files
+        if PROJECT_BUILD_PATH not in Path(f).parents
+        and project_file_included(
+            f, apio_env.params.apio_env_params.project_files
+        )
     ]
 
     # -- Handle by file count.
